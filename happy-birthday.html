@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jenephie ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: background 1s ease;
+        }
+
+        .container.night {
+            background: linear-gradient(180deg, #0a1128 0%, #1a1f3a 100%);
+        }
+
+        /* Sky */
+        .sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            overflow: hidden;
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #FFD700, #FFA500);
+            border-radius: 50%;
+            top: 10%;
+            left: 15%;
+            cursor: pointer;
+            box-shadow: 0 0 40px #FFD700;
+            transition: opacity 0.5s ease;
+            z-index: 5;
+        }
+
+        .sun.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Hill */
+        .hill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(180deg, #228B22 0%, #1a6b1a 50%, #0d4d0d 100%);
+            clip-path: ellipse(150% 100% at 50% 100%);
+        }
+
+        /* Grass animation */
+        .grass {
+            position: absolute;
+            bottom: 20%;
+            width: 100%;
+            height: 15%;
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(144, 238, 144, 0.3) 10px,
+                rgba(144, 238, 144, 0.3) 20px
+            );
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: skewX(0deg); }
+            50% { transform: skewX(2deg); }
+        }
+
+        /* Tree */
+        .tree {
+            position: absolute;
+            bottom: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .trunk {
+            width: 40px;
+            height: 120px;
+            background: linear-gradient(90deg, #8B4513 0%, #A0522D 50%, #8B4513 100%);
+            margin: 0 auto;
+            border-radius: 20px;
+        }
+
+        .foliage {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, #32CD32 0%, #228B22 70%, #1a6b1a 100%);
+            border-radius: 50%;
+            margin: -50px auto 0;
+            box-shadow: 0 0 60px rgba(50, 205, 50, 0.6);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 0 60px rgba(50, 205, 50, 0.6);
+                filter: brightness(1);
+            }
+            50% { 
+                box-shadow: 0 0 80px rgba(50, 205, 50, 0.8);
+                filter: brightness(1.1);
+            }
+        }
+
+        /* Fruits */
+        .fruit {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .fruit.red {
+            background: radial-gradient(circle at 30% 30%, #FF6B6B, #CC0000);
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.6);
+        }
+
+        .fruit.orange {
+            background: radial-gradient(circle at 30% 30%, #FF9500, #FF6B00);
+            box-shadow: 0 0 15px rgba(255, 149, 0, 0.6);
+        }
+
+        .fruit.yellow {
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FFA500);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .fruit.purple {
+            background: radial-gradient(circle at 30% 30%, #DA70D6, #9932CC);
+            box-shadow: 0 0 15px rgba(218, 112, 214, 0.6);
+        }
+
+        .fruit.pink {
+            background: radial-gradient(circle at 30% 30%, #FF69B4, #FF1493);
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Text dialogs */
+        .dialog-box {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            color: #000;
+            font-size: 16px;
+            line-height: 1.5;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .dialog-box.show {
+            opacity: 1;
+        }
+
+        /* Fireworks */
+        #fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* Countdown */
+        .countdown {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 0 0 30px #FFD700;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        .countdown.show {
+            animation: countdownPulse 1s ease-out;
+        }
+
+        @keyframes countdownPulse {
+            0% { 
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% { 
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+        }
+
+        /* Buttons */
+        .button-group {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 35;
+        }
+
+        .button-group.show {
+            opacity: 1;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #FFD700;
+            color: #000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #FFA500;
+            transform: scale(1.05);
+        }
+
+        /* Stars */
+        .star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Falling star */
+        .falling-star {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><polygon points="20,0 25,15 40,15 28,25 33,40 20,30 7,40 12,25 0,15 15,15" fill="%23FFD700"/></svg>');
+            background-size: contain;
+            pointer-events: none;
+            animation: fallingStar 1.5s ease-in;
+            z-index: 25;
+        }
+
+        @keyframes fallingStar {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(100px, 600px) rotate(360deg);
+            }
+        }
+
+        /* Message Box */
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            text-align: center;
+            color: #000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 45;
+            pointer-events: auto;
+        }
+
+        .message-box.show {
+            opacity: 1;
+        }
+
+        .message-box h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #FF1493;
+        }
+
+        .message-box p {
+            font-size: 18px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .message-box .wish-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #FFD700;
+        }
+
+        .hide-element {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="sky">
+            <div class="sun" id="sun"></div>
+        </div>
+        
+        <div class="grass"></div>
+        
+        <div class="tree" id="tree">
+            <div class="trunk"></div>
+            <div class="foliage" id="foliage"></div>
+        </div>
+
+        <div class="hill"></div>
+
+        <!-- Dialog boxes -->
+        <div class="dialog-box" id="dialog1" style="top: 15%; left: 20%;">
+            dek, coba deh liat pohon nya. pohon nya cantikk yaa? kaya kamu.
+        </div>
+
+        <div class="dialog-box" id="dialog2" style="top: 25%; right: 15%;">
+            colorful.. kaya km yg mewarnai hidup aku
+        </div>
+
+        <div class="dialog-box" id="dialog3" style="top: 50%; left: 10%;">
+            yg warna warni itu buah nya, banyak banget yaa? nanti kita petik bareng bareng
+        </div>
+
+        <div class="dialog-box" id="dialog4" style="top: 60%; right: 10%;">
+            pohon ini ceritanya pernah aku liat di mimpi
+        </div>
+
+        <div class="dialog-box" id="dialog5" style="bottom: 20%; left: 15%;">
+            emg ga mirip 100% sih, tp buah nya itu warna warni
+        </div>
+
+        <div class="dialog-box" id="dialog6" style="bottom: 25%; right: 15%;">
+            abstrak tp cantik banget, jd aku mau tunjukin ke km
+        </div>
+
+        <div class="dialog-box" id="dialog7" style="top: 35%; left: 50%; transform: translateX(-50%);">
+            coba deh km luangin waktu buat ngeliat ini
+        </div>
+
+        <div class="dialog-box" id="dialog8" style="bottom: 35%; left: 50%; transform: translateX(-50%);">
+            suka ga?
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog9" style="top: 20%; left: 25%;">
+            tapi colorful tree ini akan jauh lebih cantik kalo kita liat di malam hari
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog10" style="top: 30%; right: 20%;">
+            jadi kita tunggu sampe malem yaa..
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog11" style="top: 45%; left: 50%; transform: translateX(-50%);">
+            HAHAHAHA, just kidding dek, kita langsung sulapin jd malem aja yaa
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog12" style="bottom: 30%; left: 15%;">
+            coba deh klik matahari nya, i guarantee you'll be amazed
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog13" style="top: 15%; right: 20%;">
+            gimana, cantik gaa?
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog14" style="top: 35%; left: 20%;">
+            this is a glowing tree too
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog15" style="top: 50%; right: 15%;">
+            pohon nya bakal bersinar kalo malam hari, tapi keliatan nya msh biasa aja yaa?
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog16" style="bottom: 25%; left: 50%; transform: translateX(-50%);">
+            langit nya jg sepi bangett
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog17" style="bottom: 15%; right: 20%;">
+            let me show you how magical this night would be
+        </div>
+
+        <div class="dialog-box night-dialog hide-element" id="dialog18" style="bottom: 20%; left: 50%; transform: translateX(-50%);">
+            you ready?
+        </div>
+    </div>
+
+    <canvas id="fireworks"></canvas>
+    <div class="countdown" id="countdown"></div>
+
+    <div class="button-group" id="buttonGroup">
+        <button class="btn" onclick="handleWishButton('sempet')">sempet kok</button>
+        <button class="btn" onclick="handleWishButton('tidaksempet')">GA SEMPETT!!</button>
+    </div>
+
+    <div class="message-box" id="messageBox">
+        <h1>Happy Birthday, Jenephie ✨</h1>
+        <p>kadonya aku kasih 500 bintang aja yaa</p>
+        <p style="font-size: 14px; opacity: 0.8;">(beneran 500 bintang, kalo ga percaya itung aja sendiri HAHAHA)</p>
+        <p style="margin-top: 20px; font-size: 16px; color: #FF1493;">dan untuk wish nya, buat sendiri aja wlee</p>
+        <div class="wish-section">
+            <p style="font-size: 20px; font-weight: bold; color: #228B22;">today is the oldest you have been,<br>and the youngest you will ever be again</p>
+            <p style="margin-top: 20px;">become the bravest version of you so far</p>
+            <p style="margin-top: 20px; font-style: italic;">and i am glad i could take part in your story.. parts or even chapters</p>
+        </div>
+    </div>
+
+    <audio id="bgm" preload="auto" crossorigin="anonymous">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const container = document.getElementById('container');
+        const sun = document.getElementById('sun');
+        const foliage = document.getElementById('foliage');
+        const countdown = document.getElementById('countdown');
+        const messageBox = document.getElementById('messageBox');
+        const buttonGroup = document.getElementById('buttonGroup');
+        const bgm = document.getElementById('bgm');
+
+        let isNight = false;
+        let showSequenceStarted = false;
+
+        // Add fruits to tree
+        const fruits = [
+            { color: 'red', top: '20%', left: '25%' },
+            { color: 'orange', top: '35%', left: '15%' },
+            { color: 'yellow', top: '40%', left: '45%' },
+            { color: 'purple', top: '25%', left: '70%' },
+            { color: 'pink', top: '45%', left: '35%' },
+            { color: 'red', top: '50%', left: '60%' },
+            { color: 'orange', top: '30%', left: '55%' },
+            { color: 'yellow', top: '55%', left: '50%' },
+        ];
+
+        fruits.forEach(fruit => {
+            const fruitEl = document.createElement('div');
+            fruitEl.className = `fruit ${fruit.color}`;
+            fruitEl.style.width = '30px';
+            fruitEl.style.height = '30px';
+            fruitEl.style.top = fruit.top;
+            fruitEl.style.left = fruit.left;
+            foliage.appendChild(fruitEl);
+        });
+
+        // Add background stars at night
+        function createStars() {
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.top = Math.random() * 60 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                document.querySelector('.sky').appendChild(star);
+            }
+        }
+
+        // Fireworks canvas
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        function createFirework(x, y) {
+            for (let i = 0; i < 50; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 0.5) * 12,
+                    life: 255,
+                    hue: Math.random() * 360
+                });
+            }
+        }
+
+        function drawFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.life > 0);
+
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.1;
+                p.life -= 5;
+
+                ctx.fillStyle = `hsla(${p.hue}, 100%, 50%, ${p.life / 255})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            if (particles.length > 0) {
+                requestAnimationFrame(drawFireworks);
+            }
+        }
+
+        // Sun click
+        sun.addEventListener('click', async () => {
+            if (!isNight) {
+                isNight = true;
+                sun.classList.add('hidden');
+                container.classList.add('night');
+                foliage.style.filter = 'brightness(1.3) drop-shadow(0 0 40px rgba(50, 205, 50, 1))';
+                
+                // Hide day dialogs and show night dialogs
+                document.querySelectorAll('.dialog-box:not(.night-dialog)').forEach(d => d.classList.remove('show'));
+                document.querySelectorAll('.night-dialog').forEach(d => d.classList.remove('hide-element'));
+
+                // Show night dialogs with delay
+                await showDialogSequence([9, 10, 11], 2000);
+                
+                setTimeout(() => {
+                    document.querySelectorAll('.night-dialog').forEach(d => d.classList.remove('show'));
+                    setTimeout(() => {
+                        document.querySelectorAll('.night-dialog').forEach(d => d.classList.add('hide-element'));
+                        startBirthdaySequence();
+                    }, 1000);
+                }, 3000);
+            }
+        });
+
+        // Dialog display
+        async function showDialog(id, duration = 2000) {
+            const dialog = document.getElementById(dialog);
+            dialog.classList.add('show');
+            await sleep(duration);
+            dialog.classList.remove('show');
+        }
+
+        async function showDialogSequence(ids, duration = 2000) {
+            for (let id of ids) {
+                document.getElementById(`dialog${id}`).classList.add('show');
+                await sleep(duration);
+                document.getElementById(`dialog${id}`).classList.remove('show');
+            }
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Birthday sequence
+        async function startBirthdaySequence() {
+            if (showSequenceStarted) return;
+            showSequenceStarted = true;
+
+            // Countdown
+            for (let i = 3; i >= 1; i--) {
+                countdown.textContent = i;
+                countdown.classList.add('show');
+                await sleep(1500);
+                countdown.classList.remove('show');
+            }
+
+            // Fireworks
+            for (let i = 0; i < 5; i++) {
+                createFirework(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height * 0.6
+                );
+                await sleep(200);
+            }
+            drawFireworks();
+
+            // Show multiple stars
+            await sleep(1000);
+            for (let i = 0; i < 20; i++) {
+                createFallingStar();
+                await sleep(200);
+            }
+
+            await sleep(2000);
+
+            // Show message
+            messageBox.classList.add('show');
+
+            // Play music
+            try {
+                bgm.play();
+            } catch (e) {
+                console.log('Audio autoplay blocked');
+            }
+        }
+
+        function createFallingStar() {
+            const star = document.createElement('div');
+            star.className = 'falling-star';
+            star.style.top = Math.random() * 20 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            document.body.appendChild(star);
+
+            setTimeout(() => star.remove(), 1500);
+        }
+
+        function handleWishButton(choice) {
+            buttonGroup.classList.remove('show');
+            messageBox.classList.remove('show');
+            
+            setTimeout(() => {
+                document.querySelector('.dialog-box:nth-of-type(1)').textContent = 
+                    choice === 'sempet' 
+                    ? "tuh aku ksh lagi" 
+                    : "oke deh, aku ksh lagi";
+                
+                document.querySelector('.dialog-box:nth-of-type(1)').classList.add('show');
+                
+                setTimeout(() => {
+                    document.querySelector('.dialog-box:nth-of-type(1)').classList.remove('show');
+                    
+                    // Spam falling stars
+                    for (let i = 0; i < 10; i++) {
+                        setTimeout(() => createFallingStar(), i * 150);
+                    }
+                    
+                    // Show final message
+                    setTimeout(() => {
+                        messageBox.innerHTML = `
+                            <h1>✨ Terima Kasih ✨</h1>
+                            <p style="font-size: 20px; margin: 30px 0;">tuh aku spam in bintang jatuh buat km</p>
+                            <p>biar km bisa make wishes sebanyak mungkin</p>
+                            <p style="margin-top: 30px; font-size: 18px; font-weight: bold; color: #228B22;">
+                                satu lg, aku mau bilang
+                            </p>
+                            <p style="margin-top: 30px; font-size: 20px; font-style: italic;">
+                                "today is the oldest you have been, and become the bravest version of you so far"
+                            </p>
+                            <p style="margin-top: 20px;">
+                                "and i am glad i could take part in your story.. parts or even chapters"
+                            </p>
+                            <p style="margin-top: 20px; font-weight: bold; color: #FF1493;">
+                                "and with these 500 stars"
+                            </p>
+                            <p style="margin-top: 20px; font-size: 24px; color: #FFD700;">
+                                "i wish you,..."
+                            </p>
+                            <p style="margin-top: 30px; font-size: 18px;">
+                                ✨ and here are the fireflies ✨
+                            </p>
+                        `;
+                        messageBox.classList.add('show');
+                        
+                        // Final fireworks
+                        for (let i = 0; i < 10; i++) {
+                            createFirework(
+                                Math.random() * canvas.width,
+                                Math.random() * canvas.height * 0.6
+                            );
+                        }
+                        drawFireworks();
+                    }, 1500);
+                }, 1500);
+            }, 500);
+        }
+
+        // Initial dialogs
+        window.addEventListener('load', async () => {
+            await sleep(1000);
+            await showDialogSequence([1, 2, 3, 4, 5, 6, 7, 8], 2500);
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
